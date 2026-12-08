@@ -13,7 +13,7 @@ import java.io.FileWriter;
  *
  * @author trana
  */
-public class InsuranceApp {
+public class InsuranceApp {//main
     public static void main(String[] args){
         SurchargeConfig config = new SurchargeConfig();
         Customer customer = getUserInput();
@@ -28,7 +28,8 @@ public class InsuranceApp {
         
         displayAndSave(quote);
     }
-    
+    //JOptionPane occurs
+    //all important customer info
     public static Customer getUserInput(){
         int age;
         String license;
@@ -40,34 +41,59 @@ public class InsuranceApp {
         String name = promptNotEmpty("Enter name:");
         while (true){
             age = promptInt("Enter customer age");
-            Customer test = new Customer ("name", age ,"State");
-            if(test.validateAge()){
+            try {
+                new Customer(name, age,"TX");
                 break;
             }
-            displayError("Enter correct Age range");
+            catch (IllegalArgumentException e){
+                displayError("Must be 16-100");
+            }
+        }
+           // Customer test = new Customer ("name", age ,"State");
+           // if(test.validateAge()){
+          //      break;
+         //   }
+         //   displayError("Enter correct Age range");
         
         
-    }
         while (true){
             license = promptNotEmpty("Enter proper DL Numbers");
-            Customer test = new Customer("Name", age, license,"State","temp",0,0);
-            if(test.validateLicense()){
+            
+            try {
+                new Customer(name, age,license,"TX","temp",0,0);
                 break;
             }
-            displayError("License must be 8 characters");
+            catch (IllegalArgumentException e){ //if the input isnt valid
+                displayError("License needs 8 characters");
+            
+            }
         }
+          //  Customer test = new Customer("Name", age, license,"State","temp",0,0);
+          //  if(test.validateLicense()){
+          //      break;
+          //  }
+         //   displayError("License must be 8 characters");
+       // }
         while(true){
             state=promptNotEmpty("Enter a state");
-            Customer test = new Customer("Name", age,state);
+            /*Customer test = new Customer("Name", age,state);
             if(test.validateState()){
                 break;
             }
             displayError("State must be TX, OK, LA");
+        }*/
+            try {
+                new Customer(name, age,state);
+                break;
+            } catch (IllegalArgumentException e){
+                displayError("Enter correct state");
+            
+            }
         }
         address= promptNotEmpty("Enter address");
         
         while(true){
-            accidents = promptInt("Enter number of accidents");
+            accidents = promptInt("Enter number of accidents"); //promptInt is used so the JOption is expecting an int 
             if(accidents>=0){
                 break;
             }
@@ -82,7 +108,7 @@ public class InsuranceApp {
         }
         return new Customer(name,age,license,state,address,accidents,violations);
     }
-        
+        //get info abt the car
     public static Vehicle getVehicleInput(){
         int year;
         double value;
@@ -91,30 +117,50 @@ public class InsuranceApp {
         
         while(true){
             year = promptInt("Enter year");
-            Vehicle test = new Vehicle(year,"Make","Model",1.0);
+          /*  Vehicle test = new Vehicle(year,"Make","Model",1.0);
             if(test.validateYear()){
                 break;
             }
             displayError("Enter valid year");
-        
+        */
+          try {
+              new Vehicle(year,"Make","Model",1.0);
+              break;
+              
+          }
+          catch (IllegalArgumentException e){
+              displayError("Enter year");
+          }
     }
         
         make = promptNotEmpty("Enter vehicle make");
         
         model = promptNotEmpty("Enter vehicle model");
         while(true){
-            value = promptTwo("Enter estimated value of car");
-            Vehicle test = new Vehicle (year,make,model,value);
+            value = promptTwo("Enter estimated value of car");  //prompt two is Joption expecting a double type
+           /* Vehicle test = new Vehicle (year,make,model,value);
             if(test.validateValue()){
                 break;
             }
             displayError("Vehicle value is invalid");
+            */
+           try {
+               new Vehicle(year,make,model,value);
+                       break;
+                      
+           }
+           catch(IllegalArgumentException e){
+               displayError("value is invalid");
+           }
         }
         return new Vehicle(year,make, model,value);
     }
+    
+    
+    // pick the type of coverage 
     public static Coverage getCoverageSelection(){
         int choice;
-        String[] options = {"Basic (1x)","Standard(1.35x)","Premium(1.75x)"};
+        String[] options = {"Basic (1x)","Standard(1.35x)","Premium(1.75x)"}; //array of options
         Coverage coverage;
         do {
             choice = JOptionPane.showOptionDialog(null,"Select coverage level","Coverage level", JOptionPane.DEFAULT_OPTION,JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
@@ -139,6 +185,8 @@ public class InsuranceApp {
         return coverage;
                 
     }
+    
+    //Any additional addons a customer might want
     public static String[] getAddOns(){
         int count;
         String[] selected = new String[2];
@@ -161,6 +209,8 @@ public class InsuranceApp {
         }
         return resultsChosen;
     }
+    
+    //asks the user how the customer wants to pay with options
     public static String getPaymentPlan(){
         int choice;
         String[] Options= {"Annual","Semi-Annual","Quarterly","Monthly"};
@@ -175,7 +225,7 @@ public class InsuranceApp {
         return Options[choice];
     
     }
-    
+    //saves the input and stamps it 
     public static void displayAndSave(Quote quote){
         
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMMM d, yyyy h:mm:ss a");
@@ -194,10 +244,13 @@ public class InsuranceApp {
         }
     }
     
-    
+    // private helpers that are JOptions that depend on the type of input it wants
+    //1. overall error msg
     private static void displayError(String message){
     JOptionPane.showMessageDialog(null,message,"Display Error", JOptionPane.ERROR_MESSAGE);
 }
+    
+    //string int
     private static int promptInt(String message){
         while (true){
             String input = JOptionPane.showInputDialog(null,message);
@@ -212,6 +265,7 @@ public class InsuranceApp {
             }
         }
     }
+    //string input
     private static String promptNotEmpty(String message){
         while(true){
             String input = JOptionPane.showInputDialog(null,message);
@@ -225,6 +279,7 @@ public class InsuranceApp {
             displayError("This is blank");
         }
     }
+    //double input
    private static double promptTwo(String message){  /*2 decimal point*/
     while(true){
         String input= JOptionPane.showInputDialog(null,message);
